@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+
+    --color-primary-50: #fef3f1;
+    --color-primary-100: #fce4df;
+    --color-primary-200: #f9d1c8;
+    --color-primary-300: #f7beb0;
+    --color-primary-400: #f5b2a3;
+    --color-primary-500: #f4a795;
+    --color-primary-600: #ef7c62;
+    --color-primary-700: #ea522f;
+    --color-primary-800: #cb3715;
+    --color-primary-900: #992910;
+
+    --color-accent-50: #fef8f6;
+    --color-accent-100: #fdeee7;
+    --color-accent-200: #fce3d9;
+    --color-accent-300: #fbd9cb;
+    --color-accent-400: #fad1bf;
+    --color-accent-500: #f9c8b4;
+    --color-accent-600: #f49f7b;
+    --color-accent-700: #f07542;
+    --color-accent-800: #e25012;
+    --color-accent-900: #aa3c0e;
+
+    --color-surface: #ffffff;
+    --color-surface-dark: #1e293b;
+    --color-background: #f8fafc;
+    --color-background-dark: #0f172a;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+@layer utilities {
+    .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    
+    .glass-dark {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    
+    .card-shadow {
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    }
+    
+    .card-shadow-hover {
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+    
+    .text-balance {
+        text-wrap: balance;
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+    }
+    
+    .animate-slide-up {
+        animation: slideUp 0.4s ease-out;
+    }
+    
+    .animate-scale-in {
+        animation: scaleIn 0.2s ease-out;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
